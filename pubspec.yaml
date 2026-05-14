@@ -1,0 +1,70 @@
+name: gharse_mobile
+description: "Ghar Se — buyer + maker app for home-cook marketplace in Sirsi, Karnataka."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+# Version constraints are loose (`any`) where the published latest version
+# changes frequently. The lockfile (pubspec.lock) records exact resolved
+# versions so builds are reproducible. Tighten when stable.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Routing — declarative + deep-link ready. Auth guard via `redirect`.
+  go_router: any
+
+  # State management — Riverpod 3+.
+  flutter_riverpod: any
+  riverpod_annotation: any
+
+  # HTTP — Dio + interceptors.
+  dio: any
+
+  # Data classes — immutable models, sealed unions, JSON codegen.
+  freezed_annotation: any
+  json_annotation: any
+
+  # Local persistence.
+  shared_preferences: any            # non-secret prefs
+  flutter_secure_storage: any        # tokens — Android Keystore / iOS Keychain
+
+  # Network image cache (matters on patchy networks).
+  cached_network_image: any
+
+  # i18n.
+  intl: any
+
+  # Audio assist for tier-3 / low-literacy users.
+  flutter_tts: any
+
+  # OS share intents — WhatsApp is the de facto share channel.
+  share_plus: any
+
+  cupertino_icons: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Linting — stricter than flutter_lints.
+  very_good_analysis: any
+
+  # Mocking for unit/widget tests.
+  mocktail: any
+
+  # Code generation.
+  build_runner: any
+  freezed: any
+  json_serializable: any
+  riverpod_generator: any
+  custom_lint: any
+  riverpod_lint: any
+
+flutter:
+  uses-material-design: true
+  generate: true                     # enables intl ARB codegen

@@ -1,0 +1,26 @@
+# Strict lints — every Dart file in lib/ + test/ is held to this contract.
+# very_good_analysis is stricter than flutter_lints and catches more issues.
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "lib/l10n/generated/**"
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    todo: warning
+    fixme: warning
+
+linter:
+  rules:
+    # Flutter-team practical defaults — we accept some of very_good's strictness
+    # and override the rest where it adds friction without value.
+    public_member_api_docs: false      # internal app, not a package
+    prefer_const_constructors: true
+    lines_longer_than_80_chars: false  # 100 is a more practical ceiling for Flutter; line-length info is noise
+    sort_pub_dependencies: false       # grouped by purpose in pubspec, not alphabetical
+    flutter_style_todos: false         # we don't need the "// TODO(name):" prefix

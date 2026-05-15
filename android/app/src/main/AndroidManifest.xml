@@ -1,8 +1,22 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Location: foreground only. We never need background location —
+         delivery tracking will happen server-side via order events. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Geocoding hits Nominatim over HTTPS; INTERNET is implicit but
+         declaring it makes review-tooling happy. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:label="gharse_mobile"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- Google Maps SDK API key. Sourced from android/local.properties
+             (`maps.api.key=...`) at build time via manifest placeholder so
+             the real key never lands in git. -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

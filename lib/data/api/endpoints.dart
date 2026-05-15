@@ -35,4 +35,18 @@ abstract final class ApiPaths {
 
   // Public (landing data, featured makers)
   static const publicFeaturedMakers = '/api/v1/public/featured-makers';
+
+  // Buyer home feed — single aggregate so we don't fan out 5 calls on
+  // patchy networks. Server composes this server-side.
+  static const homeFeed = '/api/v1/home/feed';
+
+  // Buyer maker + item detail screens
+  static String makerById(String id) => '/api/v1/makers/$id';
+  static String makerItems(String id) => '/api/v1/makers/$id/items';
+  static String makerReviews(String id) => '/api/v1/makers/$id/reviews';
+  static String itemById(String id) => '/api/v1/items/$id';
+
+  // Buyer addresses + payment methods
+  static const addresses = '/api/v1/me/addresses';
+  static const paymentMethods = '/api/v1/me/payment-methods';
 }

@@ -1,9 +1,20 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Pull secrets that should not ship to git from android/local.properties.
+// Add `maps.api.key=YOUR_KEY` to that file (it is gitignored by Flutter).
+val localProperties = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) FileInputStream(f).use { load(it) }
+}
+val mapsApiKey: String = localProperties.getProperty("maps.api.key") ?: ""
 
 android {
     namespace = "com.gharse.gharse_mobile"
@@ -24,10 +35,15 @@ android {
         applicationId = "com.gharse.gharse_mobile"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 24 // google_maps_flutter requires minSdk 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // Surfaces ${MAPS_API_KEY} to AndroidManifest.xml. Empty string is
+        // fine for builds where maps aren't exercised; the app degrades to
+        // a placeholder map render.
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
 
     buildTypes {

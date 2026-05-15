@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:gharse_mobile/data/secure_storage.dart';
 
 /// Singleton-ish Dio instance with the auth interceptor wired up. Created
 /// via Riverpod so swapping it out in tests is one override.
@@ -26,8 +26,8 @@ final dioProvider = Provider<Dio>((ref) {
       onRequest: (options, handler) async {
         // Attach bearer token if available. Token lives in secure storage
         // (Android Keystore / iOS Keychain) — never SharedPreferences.
-        const storage = FlutterSecureStorage();
-        final token = await storage.read(key: 'access_token');
+        final storage = ref.read(secureStorageProvider);
+        final token = await storage.read(SecureKeys.accessToken);
         if (token != null && token.isNotEmpty) {
           options.headers['Authorization'] = 'Bearer $token';
         }

@@ -1,0 +1,17 @@
+{
+  "@@locale": "hi",
+
+  "appName": "घर से",
+  "navHome": "होम",
+  "navSearch": "खोज",
+  "navCart": "कार्ट",
+  "navOrders": "ऑर्डर",
+  "navAccount": "खाता",
+
+  "commonRetry": "फिर से कोशिश करें",
+  "commonCancel": "रद्द करें",
+  "commonSave": "सहेजें",
+  "commonContinue": "जारी रखें",
+
+  "offlineBanner": "आप ऑफ़लाइन हैं · डेटा पुराना हो सकता है"
+}

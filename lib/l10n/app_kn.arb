@@ -1,0 +1,17 @@
+{
+  "@@locale": "kn",
+
+  "appName": "ಮನೆಯಿಂದ",
+  "navHome": "ಮುಖಪುಟ",
+  "navSearch": "ಹುಡುಕು",
+  "navCart": "ಕಾರ್ಟ್",
+  "navOrders": "ಆರ್ಡರ್‌ಗಳು",
+  "navAccount": "ಖಾತೆ",
+
+  "commonRetry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+  "commonCancel": "ರದ್ದು",
+  "commonSave": "ಉಳಿಸಿ",
+  "commonContinue": "ಮುಂದುವರಿಸಿ",
+
+  "offlineBanner": "ನೀವು ಆಫ್‌ಲೈನ್ ಇದ್ದೀರಿ · ಸಂಗ್ರಹಿಸಿದ ಡೇಟಾ ಹಳೆಯದು ಇರಬಹುದು"
+}

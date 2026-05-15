@@ -1,0 +1,24 @@
+{
+  "@@locale": "en",
+
+  "appName": "Ghar Se",
+  "@appName": {
+    "description": "Brand name shown in the app launcher + about page."
+  },
+
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navCart": "Cart",
+  "navOrders": "Orders",
+  "navAccount": "Account",
+
+  "commonRetry": "Retry",
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonContinue": "Continue",
+
+  "offlineBanner": "You're offline · cached data may be stale",
+  "@offlineBanner": {
+    "description": "Single-line strip shown when ConnectivityStatus is offline."
+  }
+}

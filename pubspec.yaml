@@ -39,6 +39,18 @@ dependencies:
   # i18n.
   intl: any
 
+  # Explicit dep for @immutable / @visibleForTesting annotations used
+  # in the pure domain layer (avoids depend_on_referenced_packages lint).
+  meta: any
+
+  # Runtime secrets loader. .env is gitignored; values flow through
+  # Env via lib/config/env.dart with safe fallbacks.
+  flutter_dotenv: any
+
+  # Connectivity probe behind the `Connectivity` port. Powers the
+  # offline banner.
+  connectivity_plus: any
+
   # Audio assist for tier-3 / low-literacy users.
   flutter_tts: any
 
@@ -46,6 +58,16 @@ dependencies:
   share_plus: any
 
   cupertino_icons: any
+
+  # Maps — Google Maps SDK. API key is sourced from
+  # android/local.properties (key: `maps.api.key`) for the Android shell,
+  # and `--dart-define=GOOGLE_MAPS_API_KEY=...` for the Geocoding HTTP API.
+  google_maps_flutter: any
+
+  # Location — GPS + permission handling. Reverse/forward geocoding goes
+  # through Google Geocoding when the key is configured; otherwise falls
+  # back to Nominatim (OSM, free, no key) via dio.
+  geolocator: any
 
 dev_dependencies:
   flutter_test:
@@ -68,3 +90,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true                     # enables intl ARB codegen
+  assets:
+    - .env

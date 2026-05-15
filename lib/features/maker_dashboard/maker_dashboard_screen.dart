@@ -6,6 +6,7 @@ import 'package:gharse_mobile/content/business/terms.dart';
 import 'package:gharse_mobile/data/repositories/earnings_repository.dart';
 import 'package:gharse_mobile/data/repositories/home_repository.dart';
 import 'package:gharse_mobile/data/repositories/maker_orders_repository.dart';
+import 'package:gharse_mobile/data/repositories/notifications_repository.dart';
 import 'package:gharse_mobile/domain/earnings.dart';
 import 'package:gharse_mobile/domain/maker_order.dart';
 import 'package:gharse_mobile/features/app_mode/app_mode_controller.dart';
@@ -84,16 +85,17 @@ class MakerDashboardScreen extends ConsumerWidget {
 // Greeting
 // ───────────────────────────────────────────────────────────────────────────
 
-class _Greeting extends StatelessWidget {
+class _Greeting extends ConsumerWidget {
   const _Greeting();
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final hour = DateTime.now().hour;
     final salutation = hour < 12
         ? 'Good morning'
         : hour < 17
             ? 'Good afternoon'
             : 'Good evening';
+    final unread = ref.watch(unreadNotificationsCountProvider);
     return Container(
       color: GsColors.canvas,
       padding: const EdgeInsets.fromLTRB(
@@ -128,6 +130,13 @@ class _Greeting extends StatelessWidget {
                   fontSize: GsType.sm,
                   fontWeight: FontWeight.w700,
                 ),
+              ),
+              const SizedBox(width: GsSpacing.sm),
+              // Bell — mirrors the buyer Home top-bar pattern so makers
+              // never have to hunt for notifications in the More tab.
+              _MakerBell(
+                unread: unread,
+                onTap: () => context.push(GsRoutes.notifications),
               ),
             ],
           ),
@@ -576,6 +585,63 @@ class _SwitchToBuyerTile extends ConsumerWidget {
           ref.read(appModeProvider.notifier).backToBuyer();
           context.go(GsRoutes.home);
         },
+      ),
+    );
+  }
+}
+
+/// _MakerBell — compact notification button used in the dashboard
+/// greeting row. Mirrors the buyer Home bell visually so the maker
+/// recognises it instantly.
+class _MakerBell extends StatelessWidget {
+  const _MakerBell({required this.unread, required this.onTap});
+  final int unread;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: GsColors.canvas2,
+      borderRadius: BorderRadius.circular(GsRadius.md),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(GsRadius.md),
+        onTap: onTap,
+        child: SizedBox(
+          width: 36,
+          height: 36,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: [
+              const Icon(Icons.notifications_none,
+                  color: GsColors.ink, size: 18),
+              if (unread > 0)
+                Positioned(
+                  top: 2,
+                  right: 2,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 4, vertical: 1),
+                    constraints: const BoxConstraints(minWidth: 14),
+                    decoration: BoxDecoration(
+                      color: GsColors.saffron,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: GsColors.canvas2),
+                    ),
+                    child: Text(
+                      unread > 99 ? '99+' : '$unread',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w900,
+                        height: 1.1,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -4,6 +4,7 @@ import 'package:gharse_mobile/config/routes.dart';
 import 'package:gharse_mobile/config/tokens.dart';
 import 'package:gharse_mobile/data/repositories/address_repository.dart';
 import 'package:gharse_mobile/data/repositories/home_repository.dart';
+import 'package:gharse_mobile/data/repositories/notifications_repository.dart';
 import 'package:gharse_mobile/domain/category.dart';
 import 'package:gharse_mobile/domain/festival.dart';
 import 'package:gharse_mobile/domain/hamper.dart';
@@ -142,7 +143,9 @@ class _TopBar extends ConsumerWidget {
         children: [
           Expanded(child: _LocationPill(address: pill)),
           const SizedBox(width: GsSpacing.sm),
-          _IconButton(icon: Icons.notifications_none, onTap: () {}),
+          _NotificationBellButton(
+            onTap: () => context.push(GsRoutes.notifications),
+          ),
           const SizedBox(width: GsSpacing.xs),
           _CartIconButton(
             count: cartCount,
@@ -215,13 +218,16 @@ class _LocationPill extends StatelessWidget {
   }
 }
 
-class _IconButton extends StatelessWidget {
-  const _IconButton({required this.icon, required this.onTap});
-  final IconData icon;
+/// Bell with an unread-count badge. Watches
+/// `unreadNotificationsCountProvider` so the dot animates in/out the
+/// moment a notification is marked read.
+class _NotificationBellButton extends ConsumerWidget {
+  const _NotificationBellButton({required this.onTap});
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = ref.watch(unreadNotificationsCountProvider);
     return Material(
       color: GsColors.canvas2,
       borderRadius: BorderRadius.circular(GsRadius.md),
@@ -231,7 +237,40 @@ class _IconButton extends StatelessWidget {
         child: SizedBox(
           width: 44,
           height: 44,
-          child: Icon(icon, color: GsColors.ink, size: 22),
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: [
+              const Icon(Icons.notifications_none,
+                  color: GsColors.ink, size: 22),
+              if (unread > 0)
+                Positioned(
+                  top: 4,
+                  right: 4,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 5, vertical: 1),
+                    constraints: const BoxConstraints(minWidth: 16),
+                    decoration: BoxDecoration(
+                      color: GsColors.saffron,
+                      borderRadius: BorderRadius.circular(10),
+                      border:
+                          Border.all(color: GsColors.canvas, width: 1.5),
+                    ),
+                    child: Text(
+                      unread > 99 ? '99+' : '$unread',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                        height: 1.1,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

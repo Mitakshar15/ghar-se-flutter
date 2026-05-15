@@ -26,6 +26,7 @@ import 'package:gharse_mobile/features/maker_menu/maker_menu_screen.dart';
 import 'package:gharse_mobile/features/maker_more/maker_more_screen.dart';
 import 'package:gharse_mobile/features/maker_orders/maker_orders_screen.dart';
 import 'package:gharse_mobile/features/maker_profile/maker_profile_screen.dart';
+import 'package:gharse_mobile/features/notifications/notifications_screen.dart';
 import 'package:gharse_mobile/features/orders/order_success_screen.dart';
 import 'package:gharse_mobile/features/orders/order_tracking_screen.dart';
 import 'package:gharse_mobile/features/orders/orders_screen.dart';
@@ -173,11 +174,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: GsRoutes.notifications,
-        builder: (_, _) => const ComingSoonScreen(
-          title: 'Notifications',
-          subtitle: 'Order updates and festival reminders will live here.',
-          emoji: '🔔',
-        ),
+        builder: (_, _) => const NotificationsScreen(),
       ),
       GoRoute(
         path: GsRoutes.refer,

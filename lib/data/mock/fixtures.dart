@@ -11,6 +11,7 @@ import 'package:gharse_mobile/domain/maker.dart';
 import 'package:gharse_mobile/domain/maker_card.dart';
 import 'package:gharse_mobile/domain/maker_order.dart';
 import 'package:gharse_mobile/domain/maker_profile.dart';
+import 'package:gharse_mobile/domain/notification.dart';
 import 'package:gharse_mobile/domain/order.dart';
 import 'package:gharse_mobile/domain/payment_method.dart';
 import 'package:gharse_mobile/domain/review.dart';
@@ -1151,3 +1152,146 @@ CapacityDay capacityFor(DateTime date) {
         bookedOrders: 0,
       );
 }
+
+// ---------------------------------------------------------------------------
+// Notifications — buyer inbox. Spans today / yesterday / this-week /
+// earlier so the grouping in NotificationsScreen has something to show.
+// Dates are computed relative to "now" so the fixture stays current as
+// you re-run the prototype.
+// ---------------------------------------------------------------------------
+
+final _now = DateTime.now();
+DateTime _ago(Duration d) => _now.subtract(d);
+
+final mockNotifications = <AppNotification>[
+  // ── Today
+  AppNotification(
+    id: 'n-1',
+    kind: NotificationKind.orderUpdate,
+    title: 'Order #GS1042 is cooking now',
+    body: "Sushma's Kitchen has started preparing your karanji + modaka. "
+        'Ready by Sat 11 am.',
+    sentAt: _ago(const Duration(hours: 2)),
+    emoji: '🥟',
+    deepLink: '/orders/GS1042/tracking',
+    actionLabel: 'TRACK',
+  ),
+  AppNotification(
+    id: 'n-2',
+    kind: NotificationKind.makerNews,
+    title: 'Vidya Joshi added cultured ghee',
+    body: 'New item from a maker you ordered from. ₹750 / 500ml, '
+        'ready in 5 days.',
+    sentAt: _ago(const Duration(hours: 5)),
+    emoji: '🟡',
+    deepLink: '/makers/m3',
+    actionLabel: 'OPEN',
+  ),
+
+  // ── Yesterday
+  AppNotification(
+    id: 'n-3',
+    kind: NotificationKind.orderUpdate,
+    title: 'Order #GS1037 on its way',
+    body: 'Lakshmi Hegde Pickles handed your mango pickle to the rider. '
+        'ETA ~4 pm.',
+    sentAt: _ago(const Duration(days: 1, hours: 6)),
+    read: true,
+    emoji: '🥭',
+    deepLink: '/orders/GS1037/tracking',
+    actionLabel: 'TRACK',
+  ),
+  AppNotification(
+    id: 'n-4',
+    kind: NotificationKind.festivalReminder,
+    title: 'Ganesh Chaturthi pre-orders are open',
+    body: '18 items in Sirsi · book early for first-pick on Sept 6. '
+        'Holige, kayi modaka, karanji ready.',
+    sentAt: _ago(const Duration(days: 1, hours: 12)),
+    emoji: '🪔',
+    deepLink: '/festival/ganesh-chaturthi',
+    actionLabel: 'BROWSE',
+  ),
+  AppNotification(
+    id: 'n-5',
+    kind: NotificationKind.payment,
+    title: 'Refund processed · ₹125',
+    body: 'Refund for the spoiled pickle jar landed in your Wallet.',
+    sentAt: _ago(const Duration(days: 1, hours: 20)),
+    emoji: '💸',
+    deepLink: '/wallet',
+    actionLabel: 'WALLET',
+  ),
+
+  // ── This week
+  AppNotification(
+    id: 'n-6',
+    kind: NotificationKind.orderUpdate,
+    title: 'Order #GS0998 delivered',
+    body: "Vidya's A2 ghee reached you. Tap to rate her work — it helps "
+        'other Sirsi families decide.',
+    sentAt: _ago(const Duration(days: 3, hours: 4)),
+    read: true,
+    emoji: '✅',
+    deepLink: '/orders/GS0998/rate',
+    actionLabel: 'RATE',
+  ),
+  AppNotification(
+    id: 'n-7',
+    kind: NotificationKind.plusPromo,
+    title: 'Ghar Se Plus · free delivery for ₹199/year',
+    body: 'You would have saved ₹180 on the last 4 orders. Try Plus '
+        '7 days free.',
+    sentAt: _ago(const Duration(days: 4, hours: 9)),
+    read: true,
+    emoji: '✨',
+    deepLink: '/plus',
+    actionLabel: 'TRY',
+  ),
+  AppNotification(
+    id: 'n-8',
+    kind: NotificationKind.makerNews,
+    title: 'Anita Naik · 20% off chakli today',
+    body: 'Limited-time offer from a maker near Banavasi Road. '
+        'Min order ₹400.',
+    sentAt: _ago(const Duration(days: 5, hours: 11)),
+    read: true,
+    emoji: '🥨',
+    deepLink: '/makers/m4',
+    actionLabel: 'OPEN',
+  ),
+
+  // ── Earlier
+  AppNotification(
+    id: 'n-9',
+    kind: NotificationKind.referral,
+    title: 'Geetha S. used your invite — ₹100 credited',
+    body: 'Your wallet credit landed. Invite more friends to earn ₹100 '
+        'per signup.',
+    sentAt: _ago(const Duration(days: 12, hours: 3)),
+    read: true,
+    emoji: '🤝',
+    deepLink: '/refer',
+    actionLabel: 'INVITE',
+  ),
+  AppNotification(
+    id: 'n-10',
+    kind: NotificationKind.orderUpdate,
+    title: 'Order #GS0974 delivered',
+    body: "Anita's chakli reached you on time. You rated it 5★ — thanks.",
+    sentAt: _ago(const Duration(days: 14, hours: 5)),
+    read: true,
+    emoji: '⭐',
+    deepLink: '/orders/GS0974/tracking',
+  ),
+  AppNotification(
+    id: 'n-11',
+    kind: NotificationKind.system,
+    title: 'Welcome to Ghar Se',
+    body: 'Pre-order home-made food from verified makers in Sirsi. '
+        'Tap around — your first order earns you ₹50 off.',
+    sentAt: _ago(const Duration(days: 21, hours: 2)),
+    read: true,
+    emoji: '🏠',
+  ),
+];

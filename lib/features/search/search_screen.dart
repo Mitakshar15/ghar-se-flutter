@@ -30,6 +30,25 @@ class SearchScreen extends ConsumerStatefulWidget {
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   final _controller = TextEditingController();
   final _focus = FocusNode();
+  int _lastFocusTick = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // First-visit handling: the counter may already have been bumped
+    // by Home's search bar BEFORE this screen mounted. `ref.listen`
+    // only fires on subsequent changes, so we'd miss the initial
+    // bump. Read the current value after first frame and pop the
+    // keyboard if the counter is non-zero.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final tick = ref.read(searchFocusRequestProvider);
+      if (tick > _lastFocusTick) {
+        _lastFocusTick = tick;
+        _focus.requestFocus();
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -54,10 +73,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     // Pop the keyboard whenever the request-counter ticks (e.g. user
-    // tapped the Home search bar). FocusNode is debounce-free so multiple
-    // taps just re-focus the same node — no harm.
-    ref.listen<int>(searchFocusRequestProvider, (_, _) {
-      if (!_focus.hasFocus) _focus.requestFocus();
+    // tapped the Home search bar a second/third time after first visit).
+    // Initial-visit case is handled in initState.
+    ref.listen<int>(searchFocusRequestProvider, (_, next) {
+      if (next > _lastFocusTick) {
+        _lastFocusTick = next;
+        _focus.requestFocus();
+      }
     });
 
     final state = ref.watch(searchControllerProvider);
